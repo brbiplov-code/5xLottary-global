@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5X Lottery Global — Demo</title>
+<style>
+:root{--bg:#0d1425;--panel:#17233a;--gold:#efc45b;--muted:#aab7ce;--green:#35c98a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0d1425,#172947);color:#f7f8fc;font:16px Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #34435e}
+.logo{font-weight:900;font-size:22px}.logo b{background:var(--gold);color:#111a2a;padding:8px;border-radius:10px;margin-right:8px}
+.tag{color:#182033;background:var(--green);padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+main{max-width:850px;margin:24px auto;padding:0 16px}.hero,.panel{background:var(--panel);border:1px solid #34435e;border-radius:18px;padding:22px;margin-bottom:18px}
+h1{margin:0 0 8px;font-size:30px}p,.muted{color:var(--muted);line-height:1.5}.warning{color:#ffe39a;background:#44371c;padding:10px;border-radius:10px;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#172033;font-weight:bold;cursor:pointer}
+button.secondary{background:#2a3a56;color:white}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #50617d;background:#0f1a2d;color:white;margin:6px 0 14px}
+label{font-size:13px;color:#d6deec}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#22324e;border-radius:12px;padding:16px}.stat strong{display:block;font-size:25px;margin-top:8px}
+.ticket{display:inline-block;margin:6px;padding:14px 18px;border:1px solid #657895;border-radius:10px;cursor:pointer}.ticket.selected{background:#57471e;border-color:var(--gold);color:var(--gold)}
+.hidden{display:none}.result{font-size:30px;color:var(--gold);font-weight:bold}.small{font-size:12px;color:var(--muted)}
+</style></head>
+<body>
+<header><div class="logo"><b>5X</b> LOTTERY GLOBAL</div><span class="tag">DEMO MODE</span></header>
+<main>
+<section class="hero"><h1>Welcome to 5X Global</h1><p>Explore the sample member area and demo draw.</p><div class="warning">TEST ONLY — No real money, deposits, withdrawals, prizes, or live lottery operation. Sample data only.</div></section>
+<nav><button onclick="show('home')">Home</button><button class="secondary" onclick="show('register')">Register</button><button class="secondary" onclick="show('login')">Member Login</button><button class="secondary" onclick="show('member')">Member Dashboard</button><button class="secondary" onclick="show('admin')">Owner Admin Preview</button></nav>
+<section id="home" class="panel"><h2>Demo Overview</h2><div class="grid"><div class="stat">Sample members<strong>1,250</strong></div><div class="stat">Sample tickets<strong>500</strong></div><div class="stat">Mode<strong>Testing</strong></div></div><p>Use the buttons above to try each screen. No information is sent to a server.</p></section>
+<section id="register" class="panel hidden"><h2>Create Demo Account</h2><label>Full name</label><input id="name" placeholder="Your name"><label>Email</label><input id="email" type="email" placeholder="name@example.com"><label>Country</label><select id="country"><option>Bangladesh</option><option>Malaysia</option><option>India</option><option>Other</option></select><label>Password (demo only)</label><input id="pass" type="password" placeholder="At least 8 characters"><button onclick="register()">Complete Demo Registration</button><p id="regmsg" class="muted"></p></section>
+<section id="login" class="panel hidden"><h2>Member Login Preview</h2><label>Email</label><input placeholder="name@example.com"><label>Password</label><input type="password" placeholder="Password"><button onclick="alert('Preview only: login is not connected to a real account database.')">Sign In Preview</button></section>
+<section id="member" class="panel hidden"><h2>Member Dashboard</h2><div class="stat">Demo balance<strong>$1,000.00</strong><span class="small">Illustrative balance only — not redeemable</span></div><h3>Choose a demo ticket</h3><div id="tickets"></div><p>Selected ticket: <strong id="chosen">55551</strong></p><button onclick="draw()">Preview Demo Draw</button><p id="drawresult"></p></section>
+<section id="admin" class="panel hidden"><h2>Owner Admin Preview</h2><p>This is a visual preview, not a secure administrator login or live control panel.</p><div class="grid"><div class="stat">Members<strong>1,250</strong></div><div class="stat">Demo tickets<strong>500</strong></div><div class="stat">Pending demo items<strong>08</strong></div></div><h3>Preview menu</h3><p>Member list · Demo ticket management · Draw history · Website settings</p></section>
+<footer class="small">5X Lottery Global · Local demo file · No real transactions or payouts</footer>
+</main>
+<script>
+function show(id){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function register(){let n=document.getElementById('name').value.trim(),e=document.getElementById('email').value.trim(),p=document.getElementById('pass').value;let m=document.getElementById('regmsg');if(!n||!e.includes('@')||p.length<8){m.textContent='Please enter a name, valid email, and password of at least 8 characters.';return}m.textContent='Demo form completed for '+n+'. No account was saved or sent anywhere.'}
+let selected='55551';let box=document.getElementById('tickets');['55551','55552','55553','55554','55555','55556'].forEach(v=>{let b=document.createElement('button');b.className='ticket'+(v===selected?' selected':'');b.textContent=v;b.onclick=()=>{selected=v;document.getElementById('chosen').textContent=v;document.querySelectorAll('.ticket').forEach(x=>x.classList.toggle('selected',x.textContent===v));document.getElementById('drawresult').textContent=''};box.appendChild(b)});
+function draw(){document.getElementById('drawresult').innerHTML='Sample draw result: <span class="result">55553</span><br><span class="small">Illustrative result only — not a real draw or prize.</span>'}
+</script></body></html>
